@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NicePage</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: #f0f0f0;
+            background-color: #0a1f0a; /* Темно-зеленый фон */
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        header {
+            background-color: #143614; /* Темно-зеленый */
+            color: white;
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #2e8b57;
+            box-shadow: 0 4px 12px rgba(46, 139, 87, 0.2);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #32cd32; /* Ярко-зеленый */
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo span {
+            color: #90ee90; /* Светло-зеленый */
+        }
+
+        .device-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .device-btn {
+            background-color: #1a3d1a;
+            border: 1px solid #2e8b57;
+            color: #d4f7d4;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .device-btn:hover {
+            background-color: #2e8b57;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(46, 139, 87, 0.3);
+        }
+
+        .device-btn.active {
+            background: linear-gradient(135deg, #32cd32, #2e8b57);
+            color: white;
+            border-color: #3cb371;
+            box-shadow: 0 4px 8px rgba(46, 139, 87, 0.4);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #143614 0%, #1a3d1a 100%);
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 80%, rgba(50, 205, 50, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(46, 139, 87, 0.1) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 25px;
+            color: #90ee90;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #d4f7d4;
+            line-height: 1.8;
+        }
+
+        .services {
+            padding: 80px 0;
+            background-color: #0a1f0a;
+            position: relative;
+        }
+
+        .services::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, transparent 0%, rgba(46, 139, 87, 0.05) 100%);
+            pointer-events: none;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            color: #32cd32;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title p {
+            color: #90ee90;
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 17px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card {
+            background: linear-gradient(145deg, #143614, #1a3d1a);
+            border-radius: 12px;
+            padding: 35px 25px;
+            text-align: center;
+            border: 1px solid #2e8b57;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(50, 205, 50, 0.1) 100%);
+            z-index: 0;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(46, 139, 87, 0.2);
+            border-color: #32cd32;
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #32cd32;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card p {
+            color: #d4f7d4;
+            position: relative;
+            z-index: 1;
+            line-height: 1.7;
+        }
+
+        /* Стили для разных устройств */
+        .desktop-view .services-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .laptop-view .services-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .tablet-view .services-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .tablet-view .hero h1 {
+            font-size: 36px;
+        }
+
+        .mobile-view .services-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .mobile-view .hero h1 {
+            font-size: 28px;
+        }
+
+        .mobile-view .hero p {
+            font-size: 16px;
+        }
+
+        .mobile-view .service-card {
+            padding: 25px 20px;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .service-card {
+                padding: 30px 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .hero {
+                padding: 120px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .device-buttons {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .section-title h2 {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 24px;
+            }
+            
+            .section-title h2 {
+                font-size: 24px;
+            }
+            
+            .service-card {
+                padding: 25px 15px;
+            }
+            
+            .logo {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body class="desktop-view">
+    <header>
+        <div class="container header-container">
+            <div class="logo">Nice<span>Page</span></div>
+            <div class="device-buttons">
+                <button class="device-btn active" data-device="desktop">Компьютер</button>
+                <button class="device-btn" data-device="laptop">Ноутбук</button>
+                <button class="device-btn" data-device="tablet">Планшет</button>
+                <button class="device-btn" data-device="mobile">Телефон</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Sample text. Click to select the text box.</h1>
+            <p>Click again or double click to start editing the text. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+        </div>
+    </section>
+
+    <section class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Sample text</h2>
+                <p>Click to select the text box. Click again or double click to start editing the text.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Sample text</h3>
+                    <p>Sample text. Click to select the text box. Click again or double click to start editing the text. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Sample text</h3>
+                    <p>Sample text. Click to select the text box. Click again or double click to start editing the text. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Sample text</h3>
+                    <p>Sample text. Click to select the text box. Click again or double click to start editing the text. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Sample text</h3>
+                    <p>Sample text. Click to select the text box. Click again or double click to start editing the text. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Sample text</h3>
+                    <p>Sample text. Click to select the text box. Click again or double click to start editing the text. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Sample text</h3>
+                    <p>Sample text. Click to select the text box. Click again or double click to start editing the text. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const deviceButtons = document.querySelectorAll('.device-btn');
+        const body = document.body;
+        
+        deviceButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                deviceButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                const device = this.getAttribute('data-device');
+                body.classList.remove('desktop-view', 'laptop-view', 'tablet-view', 'mobile-view');
+                body.classList.add(device + '-view');
+            });
+        });
+    </script>
+</body> 
+</html>
